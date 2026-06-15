@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UIDAI Comprehensive Solution</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body onload="initApp()">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-fingerprint"></i> <span data-i18n="app_name">Aadhaar 2.0</span>
+        </div>
+        <div class="nav-controls">
+            <select id="language-selector" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+            <button id="logout-btn" onclick="logout()" style="display:none;" data-i18n="logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. LOGIN PAGE -->
+        <div id="login-page" class="page active">
+            <h2><i class="fas fa-user-lock"></i> <span data-i18n="login_title">Citizen Login</span></h2>
+            <div class="form-group">
+                <label data-i18n="login_label">Aadhaar / Mobile / Email</label>
+                <input type="text" id="login-id" placeholder="Enter ID">
+            </div>
+            <div class="form-group">
+                <label data-i18n="password">Password</label>
+                <input type="password" id="login-pass" placeholder="Enter Password">
+            </div>
+            <button onclick="performLogin()" data-i18n="login_btn">Secure Login</button>
+            <p><span data-i18n="new_user">New User?</span> <a href="#" onclick="showPage('register-page')" data-i18n="register_link">Register Here</a></p>
+        </div>
+
+        <!-- 2. REGISTRATION PAGE -->
+        <div id="register-page" class="page">
+            <h2 data-i18n="reg_title">New Citizen Registration</h2>
+            <div class="grid-2">
+                <div class="form-group"><input type="text" id="reg-name" placeholder="Full Name"></div>
+                <div class="form-group"><input type="number" id="reg-aadhaar" placeholder="Aadhaar Number"></div>
+                <div class="form-group"><input type="number" id="reg-phone" placeholder="Mobile Number"></div>
+                <div class="form-group"><input type="email" id="reg-email" placeholder="Email Address"></div>
+                <div class="form-group"><input type="date" id="reg-dob"></div>
+                <div class="form-group"><input type="number" id="reg-age" placeholder="Age"></div>
+                <div class="form-group">
+                    <select id="reg-state" onchange="loadDistricts()">
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="reg-district">
+                        <option value="">Select State First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><input type="password" id="reg-pass" placeholder="Create Password"></div>
+            <button onclick="performRegistration()" data-i18n="reg_btn">Register Account</button>
+            <p><a href="#" onclick="showPage('login-page')">Back to Login</a></p>
+        </div>
+
+        <!-- 3. DASHBOARD -->
+        <div id="dashboard-page" class="page">
+            <h2><span data-i18n="welcome">Welcome</span>, <span id="user-name-display">User</span></h2>
+            <p data-i18n="select_service">Select a service below:</p>
+            <div class="dashboard-grid">
+                <!-- Card 1 -->
+                <div class="dash-card" onclick="showPage('section-enrollment')">
+                    <div class="icon-box"><i class="fas fa-child"></i></div>
+                    <h3 data-i18n="card_enroll">Aadhaar Enrollment</h3>
+                    <p data-i18n="desc_enroll">New enrollment for Kids & Adults</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="dash-card" onclick="showPage('section-updates')">
+                    <div class="icon-box"><i class="fas fa-edit"></i></div>
+                    <h3 data-i18n="card_update">Update Details</h3>
+                    <p data-i18n="desc_update">Name, Address, DOB, Mobile</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="dash-card pink-theme" onclick="showPage('section-women')">
+                    <div class="icon-box"><i class="fas fa-female"></i></div>
+                    <h3 data-i18n="card_women">Women's Support</h3>
+                    <p data-i18n="desc_women">Pink Booths & SIM Safety</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="dash-card" onclick="showPage('section-biometric')">
+                    <div class="icon-box"><i class="fas fa-fingerprint"></i></div>
+                    <h3 data-i18n="card_bio">Biometric Support</h3>
+                    <p data-i18n="desc_bio">Old Age & Doorstep Service</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="dash-card" onclick="showPage('section-campaign')">
+                    <div class="icon-box"><i class="fas fa-bullhorn"></i></div>
+                    <h3 data-i18n="card_camp">Awareness Camps</h3>
+                    <p data-i18n="desc_camp">Locations & Dates</p>
+                </div>
+                <!-- Card 6: HELP (NEW) -->
+                <div class="dash-card" onclick="showPage('section-help')">
+                    <div class="icon-box"><i class="fas fa-headset"></i></div>
+                    <h3 data-i18n="card_help">Help & Support</h3>
+                    <p data-i18n="desc_help">Grievance Redressal & Queries</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FEATURES SECTIONS ================= -->
+
+        <!-- FEATURE 1: ENROLLMENT (LENGTHY TEXT RESTORED) -->
+        <div id="section-enrollment" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_enroll">Aadhaar Enrollment Guide</h2>
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="openTab('child-enroll')">For Children (0-5 Yrs)</button>
+                <button class="tab-btn" onclick="openTab('adult-enroll')">For Adults</button>
+            </div>
+            
+            <!-- Children Guidance -->
+            <div id="child-enroll" class="tab-content active">
+                <h3><i class="fas fa-baby" style="color:blue;"></i> Bal Aadhaar (Blue Aadhaar)</h3>
+                <p><strong>Overview:</strong> The Unique Identification Authority of India (UIDAI) issues a special blue-colored Aadhaar card for children under the age of 5, known as the 'Bal Aadhaar'. Unlike adults, children in this age group do not have fully developed biometrics.</p>
+                
+                <h4>Detailed Enrollment Procedure:</h4>
+                <ol>
+                    <li><strong>Visit the Center:</strong> Parents must take the child to the nearest enrollment center. No appointment is needed for children under 5.</li>
+                    <li><strong>No Biometrics:</strong> Fingerprints and Iris scans are NOT captured. The enrollment is done based on demographic data and a facial photograph linked with the UID of their parents.</li>
+                    <li><strong>Parental Linkage:</strong> The child's UID is mandatorily linked with the Aadhaar of one of the parents (Mother or Father). The parent must provide their thumb impression for authentication.</li>
+                </ol>
+
+                <h4>Mandatory Biometric Update (MBU):</h4>
+                <p>It is crucial to note that this card becomes invalid if not updated. The child must be taken to the center for biometric updates at:</p>
+                <ul>
+                    <li><strong>Age 5 Years:</strong> First mandatory update (Free of cost).</li>
+                    <li><strong>Age 15 Years:</strong> Second mandatory update (Free of cost).</li>
+                </ul>
+                
+                <h4>Documents Checklist:</h4>
+                <ul><li>Original Birth Certificate of the child.</li><li>Aadhaar Card of the parent (POI/POA).</li></ul>
+            </div>
+
+            <!-- Adult Guidance -->
+            <div id="adult-enroll" class="tab-content">
+                <h3><i class="fas fa-user"></i> Adult Enrollment Process</h3>
+                <p><strong>Importance of Aadhaar:</strong> For every resident of India, Aadhaar serves as a single, universal proof of identity. It is essential for direct benefit transfers (DBT), filing tax returns (ITR), opening bank accounts, and obtaining a passport.</p>
+                
+                <h4>Step-by-Step Guide:</h4>
+                <ol>
+                    <li><strong>Book Appointment:</strong> Use this app to book a slot to avoid queues.</li>
+                    <li><strong>Data Capture:</strong> The operator will capture your 10 fingerprints, both iris scans, and a photograph.</li>
+                    <li><strong>Verification:</strong> Your documents will be scanned and returned to you immediately.</li>
+                    <li><strong>Acknowledgement:</strong> Keep the slip safely until your card arrives by post (usually 30-90 days).</li>
+                </ol>
+
+                <h4>Required Documents (Originals Only):</h4>
+                <ul>
+                    <li><strong>Proof of Identity (POI):</strong> Passport, PAN Card, Voter ID, Driving License.</li>
+                    <li><strong>Proof of Address (POA):</strong> Bank Statement (Last 3 months), Electricity Bill, Rent Agreement, Voter ID.</li>
+                    <li><strong>Proof of Birth (DOB):</strong> Birth Certificate, Marksheet, Passport.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FEATURE 2: UPDATES (DETAILED FORMS) -->
+        <div id="section-updates" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_update">Update Details</h2>
+            <p><strong>Guidance:</strong> Some updates can be done online from home, while others require biometric verification at a center. Please select the field you wish to correct below to see the specific procedure.</p>
+
+            <select id="update-type" onchange="checkUpdateType()" style="padding: 10px; width: 100%;">
+                <option value="">-- Select Field to Update --</option>
+                <option value="name">Name Correction (Online)</option>
+                <option value="dob">Date of Birth (Online)</option>
+                <option value="address">Address Change (Offline Verification)</option>
+                <option value="mobile">Mobile Number (Offline Verification)</option>
+            </select>
+
+            <!-- Online Flow -->
+            <div id="online-flow" class="update-flow" style="display:none; border-left: 5px solid green;">
+                <h3><i class="fas fa-laptop"></i> Online Self-Service Update</h3>
+                <p>You have selected a field that can be updated instantly using this portal. Please ensure you have the supporting document scanned (PDF/JPG).</p>
+                <div class="form-group"><label>Wrong / Current Detail (As on Aadhaar)</label><input type="text" id="old-val-online"></div>
+                <div class="form-group"><label>Correct Detail (To be Updated)</label><input type="text" id="new-val-online"></div>
+                <button onclick="submitOnlineUpdate()">Submit Online Request</button>
+            </div>
+
+            <!-- Offline Flow -->
+            <div id="offline-flow" class="update-flow" style="display:none; border-left: 5px solid orange;">
+                <h3><i class="fas fa-walking"></i> Verification Appointment Required</h3>
+                <p>For Security reasons, updates to <strong>Mobile Number</strong> and <strong>Address</strong> require you to visit a center to verify your biometrics. This prevents fraud.</p>
+                <div class="form-group"><label>Old / Previous Value</label><input type="text" id="old-val-offline"></div>
+                <div class="form-group"><label>New Value (To be Updated)</label><input type="text" id="new-val-offline"></div>
+                <button onclick="bookAppointment()">Confirm & Book Appointment</button>
+            </div>
+        </div>
+
+        <!-- FEATURE 3: WOMEN SUPPORT (LENGTHY TEXT RESTORED) -->
+        <div id="section-women" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_women" style="color:#e91e63">Women's Empowerment & Safety</h2>
+            
+            <div class="pink-card">
+                <h3>1. The "Sanchar Shakti" Initiative</h3>
+                <p><strong>The Problem:</strong> In many rural and semi-urban households, women often do not possess a personal mobile phone. They rely on their husband's or father's mobile number for Aadhaar linking. This creates a dependency for OTPs related to Ration, Banking, and Health schemes.</p>
+                <p><strong>The Solution:</strong> Under the 'Sanchar Shakti' scheme, the government encourages women to have an independent mobile number linked to their Aadhaar. This ensures:</p>
+                <ul>
+                    <li><strong>Privacy:</strong> Your financial transaction OTPs come only to you.</li>
+                    <li><strong>Security:</strong> If the shared SIM is lost or used for fraud, your identity remains safe on your own number.</li>
+                    <li><strong>Independence:</strong> Access to government schemes for women (like Maternity Benefits) becomes easier.</li>
+                </ul>
+            </div>
+
+            <div class="pink-card">
+                <h3>2. Pink Booths (Mahila Seva Kendra)</h3>
+                <p><strong>Concept:</strong> To encourage more women to enroll and update their details, UIDAI has established 'Pink Booths'. These are centers managed entirely by female staff.</p>
+                <p><strong>Facilities Available:</strong></p>
+                <ul>
+                    <li>Priority queues for pregnant women and mothers with infants.</li>
+                    <li>Private enclosures for photography, ensuring comfort for women who observe purdah/veil.</li>
+                    <li>Female biometric operators to assist with fingerprint capture.</li>
+                </ul>
+                <button onclick="alert('Locating nearest Pink Booth...\n\nFound: Anganwadi Center 4 (1.2km away)\nOperator: Smt. Lakshmi Devi')" style="background-color: #e91e63;">Locate Nearest Pink Booth</button>
+            </div>
+        </div>
+
+        <!-- FEATURE 4: BIOMETRIC SUPPORT (SPECIFIC LOGIC RESTORED) -->
+        <div id="section-biometric" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_bio">Biometric Support & Guidance</h2>
+            <p><strong>Overview:</strong> Biometric failure is a common issue for manual laborers and the elderly. This section allows you to book special appointments or request home visits.</p>
+
+            <!-- PART 1: LABORERS / YOUNG USERS -->
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #2196F3;">
+                <h3><i class="fas fa-hands-helping"></i> Manual Laborers & Hand Issues</h3>
+                <p><strong>The Challenge:</strong> Young users, construction workers, and agricultural laborers often face difficulty in authentication because their fingerprints fade due to hard manual work.</p>
+                <p><strong>Guidance:</strong> If your fingerprints are not working, you do not need to worry. You can apply for a "Biometric Exception" update where we prioritize <strong>Iris (Eye) Scan</strong>.</p>
+                <p><strong>Action:</strong> Please book a priority appointment below. We will use Iris (Eye) Scan as the primary mode of authentication for you.</p>
+                <button onclick="bookAppointment()" style="width: auto; background-color: #003366;">Book Priority Verification Slot</button>
+            </div>
+
+            <!-- PART 2: SENIOR CITIZENS (50-60+) -->
+            <div style="background: #fff3e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #ff9800;">
+                <h3><i class="fas fa-blind"></i> Senior Citizens (Age 50 - 60+)</h3>
+                <p><strong>Guidance:</strong> As we age, the quality of fingerprints degrades (skin loses elasticity). For citizens between 50 and 60 years, updating biometrics becomes essential to ensure Pension release.</p>
+                <p><strong>Special Camps:</strong> To assist you, we have set up "Varishtha Nagarik Camps" (Senior Citizen Camps) where large numbers of elderly people can update their details with ease, away from the rush of general centers.</p>
+                
+                <h4>📍 Upcoming Camps for Seniors:</h4>
+                <table class="camp-table">
+                    <thead>
+                        <tr>
+                            <th>Location Name</th>
+                            <th>Dates Available</th>
+                            <th>Facilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Community Hall, Sector 4</td>
+                            <td>Every Monday & Wednesday</td>
+                            <td>Wheelchair Access + Seating</td>
+                        </tr>
+                        <tr>
+                            <td>Govt Senior School (South Block)</td>
+                            <td>Oct 25th - Oct 30th</td>
+                            <td>Volunteers for form filling</td>
+                        </tr>
+                        <tr>
+                            <td>District Pension Office</td>
+                            <td>Daily (10 AM - 2 PM)</td>
+                            <td>Priority Senior Counter</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr>
+
+            <!-- PART 3: DOORSTEP REQUEST -->
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 5px solid #4caf50;">
+                <h3><i class="fas fa-home"></i> Doorstep Service Request</h3>
+                <p><strong>For Bedridden, Disabled, or Super-Senior Citizens (80+):</strong> If you cannot travel to a camp or center, you can request a home visit. A certified mobile operator will come to your location.</p>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Name of Applicant</label>
+                        <input type="text" id="door-name" placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Request</label>
+                        <select id="door-category">
+                            <option>Senior Citizen (80+)</option>
+                            <option>Physically Disabled</option>
+                            <option>Bedridden / Medical Issue</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Home Address</label>
+                    <input type="text" id="door-address" placeholder="Complete Address with Pincode">
+                </div>
+
+                <button onclick="submitDoorstepRequest()" style="background-color: #2e7d32;">Submit Doorstep Request</button>
+            </div>
+        </div>
+
+        <!-- FEATURE 5: AWARENESS CAMPAIGNS (LENGTHY TEXT RESTORED) -->
+        <div id="section-campaign" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_camp">Awareness & Camps</h2>
+            
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                <h3>📢 Importance of Aadhaar Camps</h3>
+                <p><strong>Objective:</strong> Aadhaar camps are temporary centers set up in schools, colleges, and local community halls. The goal is to bring the service closer to the citizens and reduce the waiting time at permanent Aadhaar Seva Kendras.</p>
+                <p><strong>What to expect?</strong> Camps are usually thematic (e.g., only for children, or only for mobile updates). Please check the 'Target Group' in the schedule below before visiting.</p>
+            </div>
+
+            <h3>Schedule for Your District:</h3>
+            <table class="camp-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Target Group</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>25th Oct</td>
+                        <td>Govt High School, Block A</td>
+                        <td>Children (0-15 Yrs) Enrollment</td>
+                        <td><a href="#">Get Directions</a></td>
+                    </tr>
+                    <tr>
+                        <td>28th Oct</td>
+                        <td>Community Hall, Sector 9</td>
+                        <td>Senior Citizen Biometric Update</td>
+                        <td><a href="#">Get Directions</a></td>
+                    </tr>
+                    <tr>
+                        <td>1st Nov</td>
+                        <td>Village Panchayat Office</td>
+                        <td>General Mobile & Address Linking</td>
+                        <td><a href="#">Get Directions</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #fff3e0;">
+                <h4>🛡️ Fraud Awareness Tip:</h4>
+                <p>UIDAI never asks for your OTP over the phone. Never share your OTP with anyone. If you suspect your biometrics are being misused, you can "Lock" your biometrics using this app in the Settings menu.</p>
+            </div>
+        </div>
+
+        <!-- FEATURE 6: HELP & SUPPORT (NEW) -->
+        <div id="section-help" class="page">
+            <button class="back-btn" onclick="showPage('dashboard-page')">← Back</button>
+            <h2 data-i18n="card_help">24x7 Help & Support Center</h2>
+            
+            <div class="grid-2">
+                <!-- Contact Info -->
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 10px;">
+                    <h3><i class="fas fa-phone-alt"></i> Official Contacts</h3>
+                    <p><strong>Toll-Free Number:</strong> <br><span style="font-size: 1.5em; color: #003366; font-weight: bold;">1947</span></p>
+                    <p><strong>Email Support:</strong> <br><a href="mailto:help@uidai.gov.in">help@uidai.gov.in</a></p>
+                    <p><strong>Language Support:</strong> <br>Available in 12 Indian Languages.</p>
+                </div>
+                <!-- Redressal Info -->
+                <div style="background: #fff3e0; padding: 20px; border-radius: 10px;">
+                    <h3><i class="fas fa-info-circle"></i> Redressal Mechanism</h3>
+                    <p>If your complaint is not resolved within 7 days via the call center, it is automatically escalated to the Regional Office, and subsequently to the Headquarters.</p>
+                </div>
+            </div>
+            <hr>
+            <h3><i class="fas fa-edit"></i> Raise a Grievance / Ask a Query</h3>
+            <p>Please describe your issue in detail. A support ticket will be generated.</p>
+            <div class="form-group">
+                <label>Category of Issue</label>
+                <select id="grievance-cat">
+                    <option>Enrollment Not Received</option>
+                    <option>Update Rejected</option>
+                    <option>Operator Misbehavior</option>
+                    <option>Technical Error in App</option>
+                    <option>General Query</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Describe your Problem</label>
+                <textarea id="grievance-text" rows="4" style="width:100%;" placeholder="Type your query here..."></textarea>
+            </div>
+            <button onclick="submitGrievance()" style="background-color: #d32f2f;">Submit Grievance</button>
+        </div>
+
+        <!-- APPOINTMENT SLIP PAGE -->
+        <div id="slip-page" class="page">
+            <div class="ticket">
+                <h2>✅ Appointment Confirmed</h2>
+                <p>Your request has been registered.</p>
+                <hr>
+                <p><strong>Service Type:</strong> <span id="slip-type"></span></p>
+                <p><strong>Updating From:</strong> <span id="slip-old"></span></p>
+                <p><strong>Updating To:</strong> <span id="slip-new"></span></p>
+                <hr>
+                <p><strong>Date:</strong> <span id="slip-date"></span></p>
+                <p><strong>Token ID:</strong> <span id="slip-id"></span></p>
+                <button onclick="showPage('dashboard-page')">Back to Dashboard</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
